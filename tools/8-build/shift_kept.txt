@@ -1,0 +1,146 @@
+# Audited fixed in-image 32-bit words that are NOT pointers (SA2-style kept list).
+# Single source of truth used by both tools/8-build/symbolize_asm_ptrs.py (skip list)
+# and tools/8-build/shift_verify.py --kept --strict (zero unkept & zero stale check).
+#
+# Format: <start_hex>-<end_hex> <reason>  OR  <addr_hex> <reason>
+
+# === 1. Non-SH-4 embedded binaries (VMU Potato-CPU minigames, ARM7 AICA driver, Conexant modem DSP) ===
+0c20f868-0c222bae  VMU minigame image A (embedded Potato-CPU binary/graphics)
+0c222bae-0c232bae  VMU minigame image B (embedded Potato-CPU binary/graphics)
+0c232bae-0c240284  VMU minigame image C (embedded Potato-CPU binary/graphics)
+0c24943c           Audio/AICA header word before ARM7 driver (0x0c220c9a)
+0c2496c4-0c257500  AICA ARM7 sound driver binary and audio parameter tables
+0c2a6430-0c2ae788  Conexant/Rockwell R6793 modem DSP firmware download image
+
+# === 2. Verified non-pointer bytes / instruction pairs in retained ASM_F pieces ===
+0c196988           SH-4 insn pair in model_flat_emit_strip (add r11,r12 ; sts macl,r12)
+0c196ae8           SH-4 insn pair in model_flat_emit_triangles (add r11,r12 ; sts macl,r12)
+0c196d88           SH-4 insn pair in model_flat_clip_load_vertex (add r11,r12 ; sts macl,r12)
+0c1a3ce0           Byte LUT word (0b 0b 0c 0c) in 0c1a3b20 trailing data
+
+# === 3. Verified non-pointer byte LUTs / RGB565 pixels / color words in retained ASM_D & .DATA ===
+0c1c5c4c           Byte data (09 12 0c 0c) in 0c1b7368_data_0c1b7368
+0c1c6ec0-0c1c7120  Byte LUT tables (e.g. 05 0a 0b 0c) in 0c1c6e70
+0c1ce2e4           Packed 16-bit/byte data (ac ff 03 ac) in 0c1c6e70
+0c1d191c-0c1f8f60  RGB565 textures and sprite/model binary data in 0c1c6e70
+0c203808           Byte LUT word (07 0b 08 0c) in 0c1c6e70
+0c257564           Packed byte data (01 a9 0e 0c) in .DATA
+0c25973c           Packed byte data (1b 1d 0b 0c) in .DATA
+0c25d96c           Packed byte data (16 16 08 0c) in .DATA
+0c25f538           Character table header bytes (08 04 08 0c) in .DATA
+0c260a44           Character table header bytes (08 04 08 0c) in .DATA
+0c261f68           Character table header bytes (08 04 08 0c) in .DATA
+0c263474           Character table header bytes (08 04 08 0c) in .DATA
+0c264988           Character table header bytes (08 04 08 0c) in .DATA
+0c265e94           Character table header bytes (08 04 08 0c) in .DATA
+0c2673a0           Character table header bytes (08 04 08 0c) in .DATA
+0c2688b0           Character table header bytes (08 04 08 0c) in .DATA
+0c269dc0           Character table header bytes (08 04 08 0c) in .DATA
+0c26b2cc           Character table header bytes (08 04 08 0c) in .DATA
+0c26c7f4           Character table header bytes (08 04 08 0c) in .DATA
+0c26dd1c           Character table header bytes (08 04 08 0c) in .DATA
+0c26f22c           Character table header bytes (08 04 08 0c) in .DATA
+0c27073c           Character table header bytes (08 04 08 0c) in .DATA
+0c271c4c           Character table header bytes (08 04 08 0c) in .DATA
+0c27315c           Character table header bytes (08 04 08 0c) in .DATA
+0c273a98           Packed byte data (04 07 0c 0c) in .DATA
+0c274ca4           Packed byte data (00 07 04 0c) in .DATA
+0c277e0c           Packed byte/color data (8c ff 03 8c) in .DATA
+0c277e14           Packed byte/color data (8c ff 03 8c) in .DATA
+0c277e24           Packed byte/color data (8c ff 03 8c) in .DATA
+0c2fecf0           Bitmask/fill word (0c 0c 0c 0c) in 0c2fe984
+0c2fee28           Bitmask/fill word (0c 0c 0c 0c) in 0c2fe984
+0c300598           Packed byte data (17 0b 19 0c) in 0c300144
+0c301074           Byte LUT word (09 0a 0b 0c) in 0c300e24
+0c301094           Byte LUT word (09 0a 0b 0c) in 0c300e24
+0c302c7c           Byte LUT word (09 0a 0b 0c) in 0c301514
+0c302ca0           Packed byte data (00 02 02 0c) in 0c301514
+
+# === 4. Verified SH-4 instruction pairs / 16-bit switch tables in matching C_CODE ===
+0c031740           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_panel_layout_animations.c
+0c031a20           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_panel_layout_animations.c
+0c031e8c           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_panel_pair_animations.c
+0c0321f8           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_panel_pair_animations.c
+0c03249c           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_panel_pair_animations.c
+0c0327a8           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_banner_pair_sprites.c
+0c032a00           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_banner_pair_sets.c
+0c0339f0           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_banner_pair_sets.c
+0c035044           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_stage_banners_and_digits.c
+0c035948           SH-4 insn/table pair (mov.l @r11,r5 ; sts macl,r12) in src/result_stage_banners_and_digits.c
+0c035e80           SH-4 insn/table pair (mov.l @(28,r13),r3 ; sts macl,r12) in src/resource_pools_and_scene_banks.c
+0c037310           SH-4 insn/table pair (mov.l @r15+,r13 ; bra) in src/resource_pools_and_scene_banks.c
+0c03aaac           SH-4 insn/table pair (mov #0,r5 ; sts macl,r12) in src/vmu_backup_and_minigame_io.c
+0c03ab5c           SH-4 insn/table pair (mov #0,r5 ; sts macl,r12) in src/vmu_backup_and_minigame_io.c
+0c03c0b0           SH-4 insn/table pair (mov #-1,r3 ; sts macl,r12) in src/vmu_backup_and_minigame_io.c
+0c049fb0           SH-4 insn/table pair (mov.w @(0xc04a00c,pc),r0 ; mul.l r0,r12) in src/ranking_roster_and_scene_flow.c
+0c04d3bc           SH-4 insn/table pair (fmov.s @r0,fr15 ; sts macl,r12) in src/match_0c04d6e0.c
+0c053acc           SH-4 insn/table pair (mov.l @(0xc053b54,pc),r1 ; mul.l r0,r12) in src/camera_battle_framing_modes.c
+0c059d4c           SH-4 insn/table pair (mov.w @(0xc059e48,pc),r0 ; sts macl,r12) in src/player_voice_and_sfx_dispatch.c
+0c05e8a0           SH-4 insn/table pair (mov #6,r2 ; mov.b r2,@(r0,r12)) in src/debug_mode_menu_pages.c
+0c0680f4           SH-4 insn/table pair (mov.l @(0xc068164,pc),r1 ; mul.l r0,r12) in src/player_input_button_mapping.c
+0c07e908           SH-4 insn/table pair (muls.w r12,r0 ; sts macl,r12) in src/actor_action_movement_and_pickup_states.c
+0c0813fc           SH-4 insn/table pair (muls.w r12,r0 ; sts macl,r12) in src/actor_action_movement_and_pickup_states.c
+0c0aeefc           SH-4 insn/table pair (lds.l @r15+,pr ; bra) in src/actor_leap_and_special_move_states.c
+0c0b4ba8           SH-4 insn/table pair (fmov fr4,fr15 ; sts macl,r12) in src/boss_actor_states_and_limb_actions.c
+0c0c162c           SH-4 insn/table pair (bra ; mov.w r2,@(r0,r12)) in src/ai_script_target_steering.c
+0c0c1708           SH-4 insn/table pair (bra ; mov.w r2,@(r0,r12)) in src/ai_script_target_steering.c
+0c0c1718           SH-4 insn/table pair (or r4,r2 ; mov.w r2,@(r0,r12)) in src/ai_script_target_steering.c
+0c0c184c           SH-4 insn/table pair (or r2,r1 ; mov.w r1,@(r0,r12)) in src/game_c0c1784_match.c
+0c0c1858           SH-4 insn/table pair (or r4,r2 ; mov.w r2,@(r0,r12)) in src/game_c0c1784_match.c
+0c0c1b7c           SH-4 insn/table pair (bra ; mov.w r2,@(r0,r12)) in src/ai_target_distance_commands.c
+0c0c1ba0           SH-4 insn/table pair (or r11,r2 ; mov.w r2,@(r0,r12)) in src/ai_target_distance_commands.c
+0c0c1bac           SH-4 insn/table pair (or r10,r2 ; mov.w r2,@(r0,r12)) in src/ai_target_distance_commands.c
+0c0c2058           SH-4 insn/table pair (or r4,r2 ; mov.w r2,@(r0,r12)) in src/ai_script_target_input_commands.c
+0c0dca68           SH-4 insn/table pair (add #1,r2 ; mov.b r2,@(r0,r12)) in src/stage_spawn_and_fallout_check.c
+0c0e6854           SH-4 insn/table pair (.word 0x00a8 ; mac.l @r0+,@r12+) in src/stage_part_entrance.c
+0c0ef8f4           SH-4 insn/table pair (mov r14,r4 ; bra) in src/item_bounce_variant_states.c
+0c0f8598           SH-4 insn/table pair (sts fpul,r2 ; mov.l r2,@(r0,r12)) in src/stage_ending_sequence_effects.c
+0c0f85d0           SH-4 insn/table pair (sts fpul,r2 ; mov.l r2,@(r0,r12)) in src/stage_ending_sequence_effects.c
+0c0f85f0           SH-4 insn/table pair (sts fpul,r2 ; mov.l r2,@(r0,r12)) in src/stage_ending_sequence_effects.c
+0c101fc0           SH-4 insn/table pair (mov.l @(0xc1020c0,pc),r3 ; mul.l r2,r12) in src/character_selection_scene.c
+0c108f78           SH-4 insn/table pair (mul.l r4,r12 ; sts macl,r12) in src/shop_item_mix_system.c
+0c10a490           SH-4 insn/table pair (nop ; bra) in src/menu_shop_buy_sell_scene.c
+0c10a494           SH-4 insn/table pair (nop ; bra) in src/menu_shop_buy_sell_scene.c
+0c10be80           SH-4 insn/table pair (lds.l @r15+,pr ; bra) in src/menu_choice_setters.c
+0c11434c           SH-4 insn/table pair (mov.l @r15+,r13 ; bra) in src/equipment_menu_scene.c
+0c11673c           SH-4 insn/table pair (mov #1,r3 ; mov.b r2,@(r0,r12)) in src/menu_actor_enter_stage_ninety_nine.c
+0c1195f8           SH-4 insn/table pair (mov #99,r2 ; mov.b r2,@(r0,r12)) in src/inventory_selection_display.c
+0c119648           SH-4 insn/table pair (mov.w @(0xc11974e,pc),r0 ; mov.b r2,@(r0,r12)) in src/inventory_selection_display.c
+0c120f44           SH-4 insn/table pair (mul.l r14,r4 ; sts macl,r12) in src/item_availability_and_result_time.c
+0c12298c           SH-4 insn/table pair (add #-1,r2 ; sts macl,r12) in src/effect_homing_shot_cluster.c
+0c129fdc           SH-4 insn/table pair (.word 0x0100 ; mov.l r1,@(r0,r12)) in src/effect_joint_launch_burst.c
+0c132660           SH-4 insn/table pair (mov.b @(r0,r10),r0 ; mul.l r1,r12) in src/effect_owner_attached_aura.c
+0c13eae8           SH-4 insn/table pair (mov.b @(r0,r4),r0 ; sts macl,r12) in src/effect_rising_homing_effects.c
+0c141644           SH-4 insn/table pair (add #40,r2 ; mov.l r2,@(r0,r12)) in src/actor_rotating_model_effect.c
+0c14443c           SH-4 insn/table pair (mov.l @(0xc144490,pc),r0 ; mul.l r2,r12) in src/effect_charge_orbit_parts.c
+0c144444           SH-4 insn/table pair (add r13,r1 ; sts macl,r12) in src/effect_charge_orbit_parts.c
+0c14df20           SH-4 insn/table pair (.word 0x0888 ; mov.l r1,@(r0,r12)) in src/effect_owner_linked_model_swing.c
+0c14ed30           SH-4 insn/table pair (add r3,r2 ; mov.l r2,@(r0,r12)) in src/effect_sequence_model_animation.c
+0c14ff18           SH-4 insn/table pair (mov.l @(0xc14fff0,pc),r0 ; sts macl,r12) in src/smoke_puff_effects.c
+0c1507d8           SH-4 insn/table pair (add #1,r2 ; mov.b r2,@(r0,r12)) in src/smoke_puff_variant_ticks.c
+0c16ad7c           SH-4 insn/table pair (fmac fr0,fr13,fr13 ; mov.l r1,@(r0,r12)) in src/effect_owner_orbit_sparkles.c
+0c184ed8           SH-4 insn/table pair (mov.l @r15+,r14 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c185010           SH-4 insn/table pair (add #1,r6 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c185014           SH-4 insn/table pair (mov.b r1,@(r0,r8) ; .word 0x0c18) in src/net_dns_resolver.c
+0c185104           SH-4 insn/table pair (.word 0x00c0 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c185108           SH-4 insn/table pair (.word 0x0800 ; .word 0x0c18) in src/net_dns_resolver.c
+0c185234           SH-4 insn/table pair (cmp/eq r0,r5 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c18535c           SH-4 insn/table pair (mov #-2,r0 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c185364           SH-4 insn/table pair (mov.b @(r0,r1),r12 ; .word 0x0c20) in src/net_dns_resolver.c
+0c185484           SH-4 insn/table pair (.word 0x0c20 ; mov.b r2,@(r0,r12)) in src/net_dns_resolver.c
+0c186bf0           SH-4 insn/table pair (mul.l r12,r11 ; sts macl,r12) in src/render_primitive_queue_submit.c
+0c18dbb4           SH-4 insn/table pair (add r2,r7 ; sts macl,r12) in src/access_os.c
+0c19898c           SH-4 insn/table pair (mov.l @(0xc198a2c,pc),r2 ; sts macl,r12) in src/access_iproute.c
+0c198ae8           SH-4 insn/table pair (mul.l r14,r5 ; sts macl,r12) in src/access_iproute.c
+0c198b24           SH-4 insn/table pair (mul.l r14,r5 ; sts macl,r12) in src/access_iproute.c
+0c198b4c           SH-4 insn/table pair (mul.l r14,r5 ; sts macl,r12) in src/access_iproute.c
+0c1a00dc           SH-4 insn/table pair (mov #0,r2 ; mov.b r2,@(r0,r12)) in src/network_ppp_slhc.c
+0c2c0f34           SH-4 insn/table pair (mov.l r6,@r15 ; sts macl,r12) in src/vmsfs_physical_filesystem.c
+0c2c26c4           SH-4 insn/table pair (mov.l @(0xc2c2854,pc),r3 ; mov.b r2,@(r0,r12)) in src/shinobi_fm.c
+0c2c4018           SH-4 insn/table pair (add #1,r2 ; mov.l r2,@(r0,r12)) in src/sofdec_adx_playback_server.c
+0c2cedf8           SH-4 insn/table pair (mov.l @(4,r15),r5 ; sts macl,r12) in src/kamui_texture_format_sizes.c
+0c2d6d44           SH-4 insn/table pair (or r3,r2 ; mov.b r2,@(r0,r12)) in src/modem_dte_virtual_serial.c
+0c2d74b0           SH-4 insn/table pair (add r14,r2 ; sts macl,r12) in src/modem_dte_virtual_serial.c
+0c2ed524           SH-4 insn/table pair (.word 0x0d01 ; .word 0x0c01) in src/modem_v25ter.c
+0c2ed644           SH-4 insn/table pair (.word 0x0b01 ; .word 0x0c01) in src/modem_v25ter.c
+0c2eec08           SH-4 insn/table pair (mov.l @r15+,r14 ; mov.b @(r0,r1),r12) in src/modem_dce_serial_interface.c

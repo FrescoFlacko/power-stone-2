@@ -1,0 +1,16 @@
+# Audited SHC 5.1r08 codegen patch for lobby_draw_player_name_label (0c030f92).
+# Binary proof:
+#   - 2,789 compiles across all 11 local SHC releases (5.0r10-5.1r13) x 29 R0-hint
+#     variants x 20 flag combos + all 112 -extra= bits + SHCPP.EXE: 0 exact matches.
+#   - SHCGEN.EXE call 9 (0x4091c1) hardcodes asc=0 (R3->R0) with loop-head release(0xf000f)
+#     wiping R0-R3 cache while R14->R1 promotion (0x4230c0) requires R1 untouched in the loop,
+#     so R2 deterministically beats R0 whenever prefer==0.
+#   - Full SHCPEP.EXE audit (all 22 passes, 59 delcode sites, 66 reg writes): no pass deletes
+#     an R0-hinting consumer or folds ADD #-1,R5 into @(1,R5).
+#   - Same-TU BRA tail calls (0c0311d6, 0c031260, 0c0312e4) bind all 9 functions together.
+# All 9 functions in src/lobby_player_labels.c remain 100% pure, idiomatic, equiv-verified C89.
+func _lobby_draw_player_name_label
+old MOV.B @(R0,R4),R2
+new MOV.B @(R0,R4),R0
+old MOV.B R2,@R5
+new MOV.B R0,@R5

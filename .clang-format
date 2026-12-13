@@ -1,0 +1,33 @@
+# Code style for the game's C (src/game) and the shared headers (include/ps2_*.h).
+# Modelled on sonic-adventure-2's .clang-format; written for clang-format 14.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+PointerAlignment: Right
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+IndentCaseLabels: false
+SpaceAfterCStyleCast: false
+AlignAfterOpenBracket: Align
+AlignTrailingComments: false
+AlignConsecutiveMacros: None
+AlignEscapedNewlines: Left
+# SHC lays out bss in the order names are first declared, in headers too,
+# so moving an include can move bytes
+SortIncludes: Never
+# Line 1 of a unit is its single-line `/* @unit ... */` header (tools/1-2-baseline/units.py);
+# comments are never re-wrapped, and string literals are never split.
+ReflowComments: false
+BreakStringLiterals: false
+# Not formatted: units with `#pragma inline_asm` (SH-4 assembly bodies) and the generated include/ps2_globals.h and
+# include/ps2_protos.h. Run as:
+#   { grep -rL 'pragma inline_asm' src/game --include='*.c';
+#     ls include/ps2_*.h | grep -v -e ps2_globals.h -e ps2_protos.h; } | xargs clang-format -i
+# A new inline_asm helper elsewhere goes between /* clang-format off */ and /* clang-format on */.
+IndentPPDirectives: None
+MaxEmptyLinesToKeep: 2
